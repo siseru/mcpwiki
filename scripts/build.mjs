@@ -40,7 +40,7 @@ await build({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node24',
+  target: 'node26',
   external: ['@aws-sdk/*'],
   define,
   legalComments: 'none',

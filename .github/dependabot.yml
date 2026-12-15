@@ -17,7 +17,7 @@ updates:
         dependency-type: development
         exclude-patterns: ['aws-cdk*', '@aws-sdk/*', 'cdk-nag', 'constructs']
     ignore:
-      # Type definitions must match the runtime (Lambda nodejs24.x, CI Node 24); bump together with the runtime.
+      # Type definitions must match the runtime (Lambda nodejs26.x, CI Node 26); bump together with the runtime.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions

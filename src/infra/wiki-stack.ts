@@ -202,7 +202,7 @@ export class WikiStack extends Stack {
     const configParamName = `/mcpwiki/${envName}/runtime-config`;
     const apiLogGroup = new logs.LogGroup(this, 'ApiFnLogs', { retention: logs.RetentionDays.THREE_MONTHS, removalPolicy: RemovalPolicy.DESTROY });
     const fn = new lambda.Function(this, 'ApiFn', {
-      runtime: lambda.Runtime.NODEJS_24_X,
+      runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
       handler: 'index.handler',
       code: lambda.Code.fromAsset(dist('backend')),
