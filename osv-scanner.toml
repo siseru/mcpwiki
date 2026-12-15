@@ -1,9 +1,9 @@
-# OSV-Scanner exceptions. Every entry needs a reason and an expiry (ignoreUntil); when it expires the
+# OSV-Scanner exceptions. Every entry needs a reason and an expiry (effectiveUntil); when it expires the
 # Security workflow fails again and the exception must be re-evaluated (renew only with a new reason).
 #
 # [[IgnoredVulns]]
 # id = "GHSA-xxxx-xxxx-xxxx"
-# ignoreUntil = 2026-12-31T00:00:00Z
+# effectiveUntil = 2026-12-31T00:00:00Z
 # reason = "why it does not apply, and when to re-check"
 
 # minimatch 10.2.6 is bundled *inside* the aws-cdk-lib tarball (bundleDependencies), so it cannot be upgraded
@@ -13,5 +13,24 @@
 # Re-check when aws-cdk-lib ships minimatch >= 11.0.1.
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2026-12-31T00:00:00Z
+effectiveUntil = 2026-12-31T00:00:00Z
 reason = "minimatch bundled in aws-cdk-lib; build-time only, no external input; no upstream fix yet"
+
+# Same bundled minimatch 10.2.6 as above. The bug is in minimatch.escape() (its output can match more or
+# less than the literal input). Neither this repository nor aws-cdk-lib (core/lib/fs/ignore.js, the only
+# user) calls escape(), and the fix (11.0.8) is again a major aws-cdk-lib cannot take from here.
+# Re-check when aws-cdk-lib ships minimatch >= 11.0.8.
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+effectiveUntil = 2027-03-31T00:00:00Z
+reason = "minimatch bundled in aws-cdk-lib; escape() is not called by this repo or aws-cdk-lib; no upstream fix"
+
+# aws-cdk-lib >= 2.278.0 bundles minimatch 11.0.9 instead (fixes the two entries above, which can go once
+# that is on main). This one needs a caller to pass an attacker-controlled options object with a
+# __proto__ key to poison the shared matcher cache; aws-cdk-lib (core/lib/fs/ignore.js) only passes its own
+# fixed options and this repository does not call minimatch. The fix (11.0.10) has to come from aws-cdk-lib.
+# Re-check when aws-cdk-lib ships minimatch >= 11.0.10.
+[[IgnoredVulns]]
+id = "GHSA-3924-r96c-gp9w"
+effectiveUntil = 2027-03-31T00:00:00Z
+reason = "minimatch bundled in aws-cdk-lib; needs attacker-controlled options (__proto__), aws-cdk-lib passes fixed options; no upstream fix"

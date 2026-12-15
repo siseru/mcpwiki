@@ -45,5 +45,7 @@ const PURIFY: Config & { RETURN_DOM_FRAGMENT: true } = {
 
 export function renderMarkdown(md: string): DocumentFragment {
   const html = marked.parse(md, { async: false }) as string;
-  return DOMPurify.sanitize(html, PURIFY);
+  // DOMPurify >= 3.5 returns null when the input cannot be sanitized; render nothing rather than
+  // falling back to anything unsanitized.
+  return DOMPurify.sanitize(html, PURIFY) ?? document.createDocumentFragment();
 }
