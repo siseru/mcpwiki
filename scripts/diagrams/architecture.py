@@ -42,7 +42,7 @@ with Diagram("MCPWiki - runtime architecture", filename=str(OUT / "architecture"
         web = SimpleStorageServiceS3("S3: SPA assets\n(OAC only)")
         with Cluster("API / MCP"):
             api = APIGateway("HTTP API\n(throttling)")
-            fn = Lambda("Lambda (Node.js 24)\nREST + MCP Streamable HTTP\nJWT verify / authz / rate limit")
+            fn = Lambda("Lambda (Node.js 26)\nREST + MCP Streamable HTTP\nJWT verify / authz / rate limit")
             secret = SecretsManager("Origin secret")
             params = SystemsManagerParameterStore("Runtime config")
         with Cluster("Data"):
