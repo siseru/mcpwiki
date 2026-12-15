@@ -24,3 +24,13 @@ reason = "minimatch bundled in aws-cdk-lib; build-time only, no external input; 
 id = "GHSA-c859-jr93-m5j4"
 effectiveUntil = 2027-03-31T00:00:00Z
 reason = "minimatch bundled in aws-cdk-lib; escape() is not called by this repo or aws-cdk-lib; no upstream fix"
+
+# aws-cdk-lib >= 2.278.0 bundles minimatch 11.0.9 instead (fixes the two entries above, which can go once
+# that is on main). This one needs a caller to pass an attacker-controlled options object with a
+# __proto__ key to poison the shared matcher cache; aws-cdk-lib (core/lib/fs/ignore.js) only passes its own
+# fixed options and this repository does not call minimatch. The fix (11.0.10) has to come from aws-cdk-lib.
+# Re-check when aws-cdk-lib ships minimatch >= 11.0.10.
+[[IgnoredVulns]]
+id = "GHSA-3924-r96c-gp9w"
+effectiveUntil = 2027-03-31T00:00:00Z
+reason = "minimatch bundled in aws-cdk-lib; needs attacker-controlled options (__proto__), aws-cdk-lib passes fixed options; no upstream fix"
