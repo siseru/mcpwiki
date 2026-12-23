@@ -32,7 +32,7 @@ jobs:
           docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git /repo --redact --exit-code 1 --report-format sarif --report-path /repo/gitleaks.sarif
       - if: always() && vars.CODE_SCANNING_ENABLED == 'true'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: gitleaks.sarif
           category: gitleaks
@@ -105,7 +105,7 @@ jobs:
           pipx run --spec 'checkov==3.3.25' checkov --config-file .checkov.yaml -d cdk.out \
             --output cli --output sarif --output-file-path console,checkov.sarif
       - if: always() && vars.CODE_SCANNING_ENABLED == 'true'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: checkov.sarif
           category: checkov
@@ -129,7 +129,7 @@ jobs:
       - name: zizmor
         run: pipx run 'zizmor==1.30.1' --format sarif .github/workflows > zizmor.sarif
       - if: always() && vars.CODE_SCANNING_ENABLED == 'true'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: zizmor.sarif
           category: zizmor
