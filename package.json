@@ -38,7 +38,7 @@
     "@aws-sdk/client-sns": "^3.1186.0",
     "@aws-sdk/client-ssm": "^3.1186.0",
     "@aws-sdk/lib-dynamodb": "^3.1186.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "aws-cdk": "^2.1149.0",
     "aws-cdk-lib": "^2.278.0",
     "cdk-nag": "^3.1.0",
